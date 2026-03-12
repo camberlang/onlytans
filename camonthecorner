@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlyTans • camonthecorner</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–of-blue: #00aeef;
+–of-dark: #1a1a2e;
+–of-card: #ffffff;
+–of-text: #1a1a1a;
+–of-sub: #8a8a8a;
+–of-border: #e8e8e8;
+}
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: #f5f5f5;
+color: var(–of-text);
+min-height: 100vh;
+}
+
+/* NAV */
+nav {
+background: #fff;
+border-bottom: 1px solid var(–of-border);
+padding: 0 24px;
+height: 56px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.logo {
+font-size: 22px;
+font-weight: 900;
+color: #00aeef;
+letter-spacing: -0.5px;
+}
+.logo span { color: #1a1a1a; }
+
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn-login {
+border: 1.5px solid #ddd;
+background: none;
+padding: 7px 20px;
+border-radius: 6px;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+color: #333;
+}
+
+.btn-signup {
+background: var(–of-blue);
+color: white;
+border: none;
+padding: 8px 20px;
+border-radius: 6px;
+font-weight: 800;
+font-size: 14px;
+cursor: pointer;
+}
+
+/* BANNER */
+.banner {
+width: 100%;
+height: 220px;
+background: linear-gradient(135deg, #0077b6, #00b4d8, #90e0ef);
+position: relative;
+overflow: hidden;
+}
+
+.banner::after {
+content: ‘🌴🌊🌴’;
+position: absolute;
+bottom: 12px;
+right: 20px;
+font-size: 28px;
+opacity: 0.5;
+}
+
+/* PROFILE SECTION */
+.profile-wrap {
+max-width: 720px;
+margin: 0 auto;
+padding: 0 16px;
+}
+
+.profile-header {
+display: flex;
+align-items: flex-end;
+gap: 16px;
+margin-top: -50px;
+padding-bottom: 16px;
+position: relative;
+}
+
+.avatar-ring {
+width: 104px;
+height: 104px;
+border-radius: 50%;
+border: 4px solid #fff;
+background: linear-gradient(135deg, #00aeef, #0077b6);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 48px;
+flex-shrink: 0;
+box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.profile-name-row {
+padding-bottom: 8px;
+flex: 1;
+}
+
+.profile-name {
+font-size: 22px;
+font-weight: 900;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.verified {
+background: var(–of-blue);
+color: white;
+border-radius: 50%;
+width: 20px;
+height: 20px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 11px;
+}
+
+.profile-handle {
+color: var(–of-sub);
+font-size: 14px;
+margin-top: 2px;
+}
+
+.subscribe-btn {
+background: var(–of-blue);
+color: white;
+border: none;
+padding: 12px 28px;
+border-radius: 8px;
+font-weight: 900;
+font-size: 16px;
+cursor: pointer;
+margin-left: auto;
+align-self: flex-end;
+margin-bottom: 8px;
+transition: transform 0.1s, box-shadow 0.1s;
+box-shadow: 0 4px 14px rgba(0,174,239,0.4);
+position: relative;
+overflow: hidden;
+}
+
+.subscribe-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(0,174,239,0.5);
+}
+
+.subscribe-btn:active { transform: scale(0.97); }
+
+/* STATS ROW */
+.stats-row {
+display: flex;
+gap: 28px;
+padding: 12px 0 16px;
+border-bottom: 1px solid var(–of-border);
+}
+
+.stat { text-align: center; }
+.stat-num { font-size: 18px; font-weight: 900; }
+.stat-label { font-size: 12px; color: var(–of-sub); font-weight: 600; }
+
+/* BIO */
+.bio-section {
+padding: 16px 0;
+border-bottom: 1px solid var(–of-border);
+}
+
+.bio-text {
+font-size: 14px;
+line-height: 1.6;
+color: #444;
+}
+
+.tags {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 10px;
+}
+
+.tag {
+background: #e8f7fd;
+color: var(–of-blue);
+border-radius: 20px;
+padding: 4px 12px;
+font-size: 13px;
+font-weight: 700;
+}
+
+/* LOCKED POSTS */
+.posts-section { padding: 20px 0; }
+.posts-label {
+font-size: 16px;
+font-weight: 900;
+margin-bottom: 16px;
+}
+
+.posts-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 3px;
+}
+
+.locked-post {
+aspect-ratio: 1;
+background: #1a1a1a;
+border-radius: 4px;
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.locked-post::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg,
+hsl(var(–h), 40%, 18%),
+hsl(var(–h2), 35%, 12%)
+);
+}
+
+.locked-post:nth-child(1)  { –h: 200; –h2: 220; }
+.locked-post:nth-child(2)  { –h: 30;  –h2: 50;  }
+.locked-post:nth-child(3)  { –h: 280; –h2: 300; }
+.locked-post:nth-child(4)  { –h: 160; –h2: 180; }
+.locked-post:nth-child(5)  { –h: 340; –h2: 360; }
+.locked-post:nth-child(6)  { –h: 60;  –h2: 80;  }
+.locked-post:nth-child(7)  { –h: 230; –h2: 250; }
+.locked-post:nth-child(8)  { –h: 100; –h2: 120; }
+.locked-post:nth-child(9)  { –h: 15;  –h2: 35;  }
+
+.lock-icon {
+position: relative;
+z-index: 1;
+font-size: 26px;
+opacity: 0.7;
+}
+
+.post-label-wrap {
+position: relative;
+z-index: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+}
+
+.post-label {
+font-size: 10px;
+font-weight: 900;
+color: rgba(255,255,255,0.85);
+text-align: center;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+line-height: 1.2;
+max-width: 90px;
+}
+
+.locked-post.featured .post-label {
+color: #ffd700;
+font-size: 11px;
+}
+
+.blur-placeholder {
+position: absolute;
+inset: 0;
+filter: blur(14px) brightness(0.4);
+background: radial-gradient(circle at 50% 50%,
+hsl(var(–h), 60%, 50%) 0%,
+transparent 70%
+);
+}
+
+/* === PSYCH OVERLAY === */
+.psych-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.6);
+backdrop-filter: blur(4px);
+z-index: 999;
+display: none;
+align-items: center;
+justify-content: center;
+}
+
+.psych-overlay.show {
+display: flex;
+animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn {
+0%   { transform: scale(0.5) rotate(-8deg); opacity: 0; }
+60%  { transform: scale(1.08) rotate(2deg); }
+100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes wiggle {
+0%, 100% { transform: rotate(0deg); }
+25% { transform: rotate(-3deg); }
+75% { transform: rotate(3deg); }
+}
+
+.psych-card {
+background: white;
+border-radius: 24px;
+padding: 48px 40px 40px;
+max-width: 380px;
+width: 90%;
+text-align: center;
+box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.psych-emoji {
+font-size: 72px;
+display: block;
+margin-bottom: 12px;
+animation: wiggle 0.4s ease 0.5s 3;
+}
+
+.psych-title {
+font-size: 52px;
+font-weight: 900;
+background: linear-gradient(135deg, #00aeef, #0077b6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+line-height: 1;
+margin-bottom: 8px;
+}
+
+.psych-sub {
+font-size: 17px;
+color: #555;
+font-weight: 700;
+margin-bottom: 28px;
+line-height: 1.4;
+}
+
+.psych-close {
+background: var(–of-blue);
+color: white;
+border: none;
+padding: 14px 36px;
+border-radius: 10px;
+font-size: 16px;
+font-weight: 900;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+transition: transform 0.15s;
+}
+.psych-close:hover { transform: scale(1.04); }
+
+@media (max-width: 480px) {
+.banner { height: 160px; }
+.avatar-ring { width: 84px; height: 84px; font-size: 36px; }
+.subscribe-btn { padding: 10px 18px; font-size: 14px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="logo">Only<span>Tans</span></div>
+  <div class="nav-actions">
+    <button class="btn-login" onclick="triggerPsych()">Log in</button>
+    <button class="btn-signup" onclick="triggerPsych()">Sign up</button>
+  </div>
+</nav>
+
+<!-- BANNER -->
+
+<div class="banner"></div>
+
+<!-- PROFILE -->
+
+<div class="profile-wrap">
+
+  <div class="profile-header">
+    <div class="avatar-ring">😎</div>
+    <div class="profile-name-row">
+      <div class="profile-name">
+        Cam On The Corner
+        <span class="verified">✓</span>
+      </div>
+      <div class="profile-handle">@camonthecorner</div>
+    </div>
+    <button class="subscribe-btn" onclick="triggerPsych()">
+      Subscribe — $9.99/mo
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">847</div>
+      <div class="stat-label">Posts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12.4K</div>
+      <div class="stat-label">Followers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">346</div>
+      <div class="stat-label">Following</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2.1M</div>
+      <div class="stat-label">Likes</div>
+    </div>
+  </div>
+
+  <div class="bio-section">
+    <p class="bio-text">
+      Too hot for Instagram 🔥<br>
+      Too dangerous for YouTube 🚨<br>
+      Subscribe for exclusive content you can't unsee 👀
+    </p>
+    <div class="tags">
+      <span class="tag">🔥 Too Hot</span>
+      <span class="tag">🚨 Too Dangerous</span>
+      <span class="tag">👀 Exclusive</span>
+      <span class="tag">🔒 Members Only</span>
+    </div>
+  </div>
+
+  <div class="posts-section">
+    <div class="posts-label">🔒 Locked Posts — Subscribe to Unlock</div>
+    <div class="posts-grid">
+      <div class="locked-post featured" onclick="triggerPsych()">
+        <div class="blur-placeholder"></div>
+        <div class="post-label-wrap">
+          <span class="lock-icon">🔒</span>
+          <span class="post-label">Premium Patita Content</span>
+        </div>
+      </div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+      <div class="locked-post" onclick="triggerPsych()"><div class="blur-placeholder"></div><div class="post-label-wrap"><span class="lock-icon">🔒</span><span class="post-label">Mystery Package</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PSYCH OVERLAY -->
+
+<div class="psych-overlay" id="psychOverlay">
+  <div class="psych-card">
+    <span class="psych-emoji">😂</span>
+    <div class="psych-title">PSYCH!</div>
+    <p class="psych-sub">Did you really think Cam had an OnlyFans?<br>Gotcha! 🎉</p>
+    <button class="psych-close" onclick="closeOverlay()">lol okay okay 😭</button>
+  </div>
+</div>
+
+<script>
+  function triggerPsych() {
+    document.getElementById('psychOverlay').classList.add('show');
+  }
+  function closeOverlay() {
+    document.getElementById('psychOverlay').classList.remove('show');
+  }
+</script>
+
+</body>
+</html>
